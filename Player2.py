@@ -1,6 +1,6 @@
 # Player2.py
-#
-# author: Stephen Adams
+# Wyatt Arnold
+# original author: Stephen Adams
 # date  : 2024-10-19
 #
 # This file contains the code for Player 2 in a Tic-Tac-Toe game.
