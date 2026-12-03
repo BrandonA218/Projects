@@ -7,17 +7,19 @@
 # attempt to avoid merge conflicts between the partners
 import random
 
-def getValue( board, position ):
+
+def getValue(board, position):
     """
     Returns the value at the given position on the board, from the simple 1-9 index.
     """
-    return board[ (position - 1) // 3 ][ (position - 1) % 3 ]
+    return board[(position - 1) // 3][(position - 1) % 3]
+
 
 def getMove(board):
     """
     Determines the next move for Player 2. Player 2 will always be 'O'.
-    
-    Since studnets will not have yet learned lists, we will use indicies 1-9 to represent the Tic-Tac-Toe board as follows:
+
+    Uses positions 1-9 to represent the board:
 
         1 | 2 | 3
         ---------
@@ -25,122 +27,51 @@ def getMove(board):
         ---------
         7 | 8 | 9
 
-    To avoid requring list notation in this function, we will use the getValue function to get the value at a given position.
-
     Parameters:
     board (list of list of str): The current state of the Tic-Tac-Toe board.
 
     Returns:
     integer: The index of the next move between 1 and 9.
     """
+    winning_lines = [
+        [(0, 0), (0, 1), (0, 2)],
+        [(1, 0), (1, 1), (1, 2)],
+        [(2, 0), (2, 1), (2, 2)],
+        [(0, 0), (1, 0), (2, 0)],
+        [(0, 1), (1, 1), (2, 1)],
+        [(0, 2), (1, 2), (2, 2)],
+        [(0, 0), (1, 1), (2, 2)],
+        [(0, 2), (1, 1), (2, 0)],
+    ]
 
-    # Take a winning move whenever one is available.
-    if ( getValue( board, 1 ) == "O" and getValue( board, 2 ) == "O" and getValue( board, 3 ) == " " ):
-        return 3
-    if ( getValue( board, 1 ) == "O" and getValue( board, 3 ) == "O" and getValue( board, 2 ) == " " ):
-        return 2
-    if ( getValue( board, 2 ) == "O" and getValue( board, 3 ) == "O" and getValue( board, 1 ) == " " ):
-        return 1
-    if ( getValue( board, 4 ) == "O" and getValue( board, 5 ) == "O" and getValue( board, 6 ) == " " ):
-        return 6
-    if ( getValue( board, 4 ) == "O" and getValue( board, 6 ) == "O" and getValue( board, 5 ) == " " ):
-        return 5
-    if ( getValue( board, 5 ) == "O" and getValue( board, 6 ) == "O" and getValue( board, 4 ) == " " ):
-        return 4
-    if ( getValue( board, 7 ) == "O" and getValue( board, 8 ) == "O" and getValue( board, 9 ) == " " ):
-        return 9
-    if ( getValue( board, 7 ) == "O" and getValue( board, 9 ) == "O" and getValue( board, 8 ) == " " ):
-        return 8
-    if ( getValue( board, 8 ) == "O" and getValue( board, 9 ) == "O" and getValue( board, 7 ) == " " ):
-        return 7
-    if ( getValue( board, 1 ) == "O" and getValue( board, 4 ) == "O" and getValue( board, 7 ) == " " ):
-        return 7
-    if ( getValue( board, 1 ) == "O" and getValue( board, 7 ) == "O" and getValue( board, 4 ) == " " ):
-        return 4
-    if ( getValue( board, 4 ) == "O" and getValue( board, 7 ) == "O" and getValue( board, 1 ) == " " ):
-        return 1
-    if ( getValue( board, 2 ) == "O" and getValue( board, 5 ) == "O" and getValue( board, 8 ) == " " ):
-        return 8
-    if ( getValue( board, 2 ) == "O" and getValue( board, 8 ) == "O" and getValue( board, 5 ) == " " ):
-        return 5
-    if ( getValue( board, 5 ) == "O" and getValue( board, 8 ) == "O" and getValue( board, 2 ) == " " ):
-        return 2
-    if ( getValue( board, 3 ) == "O" and getValue( board, 6 ) == "O" and getValue( board, 9 ) == " " ):
-        return 9
-    if ( getValue( board, 3 ) == "O" and getValue( board, 9 ) == "O" and getValue( board, 6 ) == " " ):
-        return 6
-    if ( getValue( board, 6 ) == "O" and getValue( board, 9 ) == "O" and getValue( board, 3 ) == " " ):
-        return 3
-    if ( getValue( board, 1 ) == "O" and getValue( board, 5 ) == "O" and getValue( board, 9 ) == " " ):
-        return 9
-    if ( getValue( board, 1 ) == "O" and getValue( board, 9 ) == "O" and getValue( board, 5 ) == " " ):
-        return 5
-    if ( getValue( board, 5 ) == "O" and getValue( board, 9 ) == "O" and getValue( board, 1 ) == " " ):
-        return 1
-    if ( getValue( board, 3 ) == "O" and getValue( board, 5 ) == "O" and getValue( board, 7 ) == " " ):
-        return 7
-    if ( getValue( board, 3 ) == "O" and getValue( board, 7 ) == "O" and getValue( board, 5 ) == " " ):
-        return 5
-    if ( getValue( board, 5 ) == "O" and getValue( board, 7 ) == "O" and getValue( board, 3 ) == " " ):
-        return 3
+    open_positions = [
+        row * 3 + col + 1
+        for row in range(3)
+        for col in range(3)
+        if board[row][col] == " "
+    ]
 
-    # Block Player 1 ('X') if they can win on their next turn.
-    if ( getValue( board, 1 ) == "X" and getValue( board, 2 ) == "X" and getValue( board, 3 ) == " " ):
-        return 3
-    if ( getValue( board, 1 ) == "X" and getValue( board, 3 ) == "X" and getValue( board, 2 ) == " " ):
-        return 2
-    if ( getValue( board, 2 ) == "X" and getValue( board, 3 ) == "X" and getValue( board, 1 ) == " " ):
-        return 1
-    if ( getValue( board, 4 ) == "X" and getValue( board, 5 ) == "X" and getValue( board, 6 ) == " " ):
-        return 6
-    if ( getValue( board, 4 ) == "X" and getValue( board, 6 ) == "X" and getValue( board, 5 ) == " " ):
-        return 5
-    if ( getValue( board, 5 ) == "X" and getValue( board, 6 ) == "X" and getValue( board, 4 ) == " " ):
-        return 4
-    if ( getValue( board, 7 ) == "X" and getValue( board, 8 ) == "X" and getValue( board, 9 ) == " " ):
-        return 9
-    if ( getValue( board, 7 ) == "X" and getValue( board, 9 ) == "X" and getValue( board, 8 ) == " " ):
-        return 8
-    if ( getValue( board, 8 ) == "X" and getValue( board, 9 ) == "X" and getValue( board, 7 ) == " " ):
-        return 7
-    if ( getValue( board, 1 ) == "X" and getValue( board, 4 ) == "X" and getValue( board, 7 ) == " " ):
-        return 7
-    if ( getValue( board, 1 ) == "X" and getValue( board, 7 ) == "X" and getValue( board, 4 ) == " " ):
-        return 4
-    if ( getValue( board, 4 ) == "X" and getValue( board, 7 ) == "X" and getValue( board, 1 ) == " " ):
-        return 1
-    if ( getValue( board, 2 ) == "X" and getValue( board, 5 ) == "X" and getValue( board, 8 ) == " " ):
-        return 8
-    if ( getValue( board, 2 ) == "X" and getValue( board, 8 ) == "X" and getValue( board, 5 ) == " " ):
-        return 5
-    if ( getValue( board, 5 ) == "X" and getValue( board, 8 ) == "X" and getValue( board, 2 ) == " " ):
-        return 2
-    if ( getValue( board, 3 ) == "X" and getValue( board, 6 ) == "X" and getValue( board, 9 ) == " " ):
-        return 9
-    if ( getValue( board, 3 ) == "X" and getValue( board, 9 ) == "X" and getValue( board, 6 ) == " " ):
-        return 6
-    if ( getValue( board, 6 ) == "X" and getValue( board, 9 ) == "X" and getValue( board, 3 ) == " " ):
-        return 3
-    if ( getValue( board, 1 ) == "X" and getValue( board, 5 ) == "X" and getValue( board, 9 ) == " " ):
-        return 9
-    if ( getValue( board, 1 ) == "X" and getValue( board, 9 ) == "X" and getValue( board, 5 ) == " " ):
-        return 5
-    if ( getValue( board, 5 ) == "X" and getValue( board, 9 ) == "X" and getValue( board, 1 ) == " " ):
-        return 1
-    if ( getValue( board, 3 ) == "X" and getValue( board, 5 ) == "X" and getValue( board, 7 ) == " " ):
-        return 7
-    if ( getValue( board, 3 ) == "X" and getValue( board, 7 ) == "X" and getValue( board, 5 ) == " " ):
-        return 5
-    if ( getValue( board, 5 ) == "X" and getValue( board, 7 ) == "X" and getValue( board, 3 ) == " " ):
-        return 3
-
-    # Choose a random open position. If the board is full, there is no legal move.
-    if ( getValue( board, 1 ) != " " and getValue( board, 2 ) != " " and getValue( board, 3 ) != " " and
-         getValue( board, 4 ) != " " and getValue( board, 5 ) != " " and getValue( board, 6 ) != " " and
-         getValue( board, 7 ) != " " and getValue( board, 8 ) != " " and getValue( board, 9 ) != " " ):
+    if not open_positions:
         raise ValueError("No legal moves are available on a full board.")
 
-    position = random.randint(1, 9)
-    while getValue( board, position ) != " ":
-        position = random.randint(1, 9)
-    return position
+    # First, win if O can complete a line.
+    for line in winning_lines:
+        marks = [board[row][col] for row, col in line]
+        if marks.count("O") == 2 and marks.count(" ") == 1:
+            empty_row, empty_col = line[marks.index(" ")]
+            return empty_row * 3 + empty_col + 1
+
+    # Otherwise, block X if X can win on the next move.
+    for line in winning_lines:
+        marks = [board[row][col] for row, col in line]
+        if marks.count("X") == 2 and marks.count(" ") == 1:
+            empty_row, empty_col = line[marks.index(" ")]
+            return empty_row * 3 + empty_col + 1
+
+    # Prefer the center, then corners, then an available edge square.
+    preferred_positions = [5, 1, 3, 7, 9, 2, 4, 6, 8]
+    for position in preferred_positions:
+        if position in open_positions:
+            return position
+
+    return random.choice(open_positions)
